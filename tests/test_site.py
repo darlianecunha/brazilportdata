@@ -266,7 +266,7 @@ class TestGlanceFigures(Base):
 
     def test_container_share_matches_tonnage(self):
         total = self.kpi_value("Cargo handled 2025")
-        mt = num(re.search(r"([\d.,]+) Mt", self.kpis["Containers 2025"]).group(1))
+        mt = num(re.search(r"([\d.,]+)\s*Mt", self.kpis["Containers 2025"]).group(1))
         share = int(re.search(r"containers (\d+)%", self.rank_text).group(1))
         self.assertAlmostEqual(mt / total * 100, share, delta=0.6)
 
