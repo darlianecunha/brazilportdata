@@ -279,7 +279,7 @@ class TestGlanceFigures(Base):
     def test_top_partner_share_is_below_total(self):
         kpi = self.kpis["Top export partner"]
         mt = num(re.search(r"([\d.,]+) Mt", kpi).group(1))
-        share = int(re.search(r"(\d+)% of exports", kpi).group(1))
+        share = int(re.search(r"(\d+)% of loaded cargo", kpi).group(1))
         implied_exports = mt / (share / 100)
         self.assertLess(implied_exports, self.kpi_value("Cargo handled 2025"))
 

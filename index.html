@@ -88,6 +88,9 @@
     --line: #dbe4e8;
   }
   html { scroll-behavior: smooth; }
+  a:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-radius: 4px; }
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 200; background: var(--deep); color: #fff; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; }
+  .skip:focus { left: 8px; }
   body { font-family: 'Roboto', sans-serif; font-size: 16px; background: var(--bg); color: var(--ink); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
   .wrap { max-width: 1260px; margin: 0 auto; padding: 0 24px; }
 
@@ -105,7 +108,7 @@
     font-size: 20px; color: white; font-weight: 800; font-family: 'Sora';
   }
   .hdr-title { font-family: 'Sora'; font-size: 1.15rem; font-weight: 700; color: var(--deep); }
-  .hdr-sub { font-size: 0.68rem; color: #8aa0ab; letter-spacing: 1px; }
+  .hdr-sub { font-size: 0.68rem; color: #566b77; letter-spacing: 1px; }
   .hdr-nav { margin-left: auto; display: flex; gap: 4px; }
   .hdr-nav a {
     font-size: 0.8rem; font-weight: 500; color: var(--muted);
@@ -114,7 +117,7 @@
   .hdr-nav a:hover { background: #eaf1f4; color: var(--deep); }
 
   /* ═══ HERO ═══ */
-  .hero { padding: 52px 0 20px; }
+  .hero { padding: 52px 24px 20px; }
   .hero h1 {
     font-family: 'Sora'; font-size: clamp(1.9rem, 4vw, 2.9rem);
     font-weight: 800; color: var(--deep); line-height: 1.12; margin-bottom: 12px;
@@ -122,13 +125,13 @@
   .hero p { font-size: 1.05rem; color: var(--muted); max-width: 660px; line-height: 1.65; }
 
   /* ═══ AT A GLANCE ═══ */
-  .glance { padding: 6px 0 36px; }
+  .glance { padding: 6px 24px 36px; }
   .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
   .kpi {
     background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 14px;
     border-top: 3px solid var(--teal);
   }
-  .kpi-lbl { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 1.3px; color: #8aa0ab; }
+  .kpi-lbl { font-size: 0.69rem; text-transform: uppercase; letter-spacing: 1.3px; color: #566b77; }
   .kpi-val { font-family: 'DM Mono'; font-size: 1.45rem; font-weight: 500; color: var(--deep); margin-top: 6px; line-height: 1.1; }
   .kpi-val small { font-size: 0.8rem; color: var(--muted); margin-left: 2px; }
   .kpi-sub { font-size: 0.72rem; color: var(--muted); margin-top: 6px; }
@@ -136,14 +139,14 @@
   .kpi-sub .dn { color: var(--neg); font-weight: 600; }
   .glance-rank { margin-top: 14px; font-size: 0.8rem; color: var(--muted); line-height: 1.7; }
   .glance-rank strong { color: var(--deep); font-weight: 500; font-family: 'DM Mono'; font-size: 0.78rem; }
-  .glance-note { margin-top: 6px; font-size: 0.7rem; color: #8aa0ab; }
+  .glance-note { margin-top: 6px; font-size: 0.7rem; color: #566b77; }
   @media (max-width: 980px) { .kpis { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, 1fr); gap: 10px; } .kpi { padding: 13px 12px 12px; } .kpi-val { font-size: 1.2rem; } }
 
   /* ═══ SECTION LABEL ═══ */
   .slbl {
-    font-family: 'Sora'; font-size: 0.72rem; text-transform: uppercase;
-    letter-spacing: 3px; color: #8aa0ab; margin-bottom: 22px;
+    font-family: 'Sora'; font-size: 0.72rem; font-weight: 400; text-transform: uppercase;
+    letter-spacing: 3px; color: #566b77; margin-bottom: 22px;
     display: flex; align-items: center; gap: 12px;
   }
   .slbl::after { content: ''; flex: 1; height: 1px; background: #cdd8de; }
@@ -195,7 +198,7 @@
   .cf.br { bottom: 8px; right: 8px; border-left: none; border-top: none; }
   .idp {
     position: absolute; top: 12px; right: 16px;
-    font-family: 'DM Mono'; font-size: 0.6rem; font-weight: 500;
+    font-family: 'DM Mono'; font-size: 0.69rem; font-weight: 500;
     letter-spacing: 2px; color: rgba(255,255,255,0.28); z-index: 3;
   }
   .rkb {
@@ -212,7 +215,7 @@
 
   /* status pill */
   .pill {
-    display: inline-block; font-size: 0.58rem; letter-spacing: 1.5px; text-transform: uppercase;
+    display: inline-block; font-size: 0.69rem; letter-spacing: 1.5px; text-transform: uppercase;
     padding: 3px 9px; border-radius: 20px; margin-bottom: 12px; font-weight: 600;
     background: rgba(240,165,0,0.18); border: 1px solid rgba(240,165,0,0.5); color: #ffd98a;
   }
@@ -223,14 +226,14 @@
     background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.14);
     border-radius: 8px; padding: 9px 13px; min-width: 92px;
   }
-  .chip-lbl { font-size: 0.56rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.55; }
+  .chip-lbl { font-size: 0.69rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.55; }
   .chip-val { font-family: 'DM Mono'; font-size: 0.95rem; font-weight: 500; margin-top: 2px; }
-  .chip-sub { font-size: 0.6rem; opacity: 0.5; margin-top: 1px; }
+  .chip-sub { font-size: 0.69rem; opacity: 0.5; margin-top: 1px; }
 
   /* mini table */
   .mtbl { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
   .mtbl th {
-    text-align: left; font-size: 0.56rem; text-transform: uppercase; letter-spacing: 1px;
+    text-align: left; font-size: 0.69rem; text-transform: uppercase; letter-spacing: 1px;
     opacity: 0.5; padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,0.14);
   }
   .mtbl th:last-child, .mtbl td:last-child { text-align: right; }
@@ -246,7 +249,7 @@
   .mbar-lbl { font-size: 0.74rem; width: 88px; flex-shrink: 0; opacity: 0.85; }
   .mbar-track { flex: 1; height: 17px; background: rgba(255,255,255,0.09); border-radius: 4px; overflow: hidden; }
   .mbar-fill { height: 100%; border-radius: 4px; background: rgba(255,255,255,0.34); display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; }
-  .mbar-val { font-family: 'DM Mono'; font-size: 0.6rem; white-space: nowrap; }
+  .mbar-val { font-family: 'DM Mono'; font-size: 0.69rem; white-space: nowrap; }
 
   /* CTA */
   .cta {
@@ -288,7 +291,7 @@
   .contact-icon { width: 20px; height: 20px; display: inline-block; }
 
   /* ═══ ABOUT ═══ */
-  .about { padding: 60px 0; border-top: 1px solid var(--line); }
+  .about { padding: 60px 24px; border-top: 1px solid var(--line); }
   .about h2 { font-family: 'Sora'; font-size: 1.6rem; font-weight: 700; color: var(--deep); margin-bottom: 12px; }
   .about p { color: var(--muted); line-height: 1.75; max-width: 730px; margin-bottom: 12px; font-size: 1rem; }
   .about a { color: var(--teal-dk); text-decoration: none; font-weight: 500; }
@@ -296,7 +299,7 @@
 
 
   /* ═══ NEWSLETTER ═══ */
-  .nl-strip { padding: 0 0 30px; }
+  .nl-strip { padding: 0 24px 30px; }
   .nl-strip-in {
     display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
     background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--teal);
@@ -311,7 +314,7 @@
   }
   .nl-btn:hover { background: var(--teal-dk); transform: translateY(-1px); }
   .nl-btn svg { width: 16px; height: 16px; }
-  .newsletter { padding: 56px 0; border-top: 1px solid var(--line); }
+  .newsletter { padding: 56px 24px; border-top: 1px solid var(--line); }
   .nl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 22px; }
   .nl-head h2 { font-family: 'Sora'; font-size: 1.6rem; font-weight: 700; color: var(--deep); margin-bottom: 8px; }
   .nl-head p { color: var(--muted); line-height: 1.65; max-width: 640px; }
@@ -325,7 +328,7 @@
   .nl-ed { font-family: 'DM Mono'; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: var(--teal-dk); }
   .nl-card h3 { font-family: 'Sora'; font-size: 1rem; font-weight: 700; color: var(--deep); line-height: 1.35; }
   .nl-card span.more { margin-top: auto; font-size: 0.8rem; color: var(--muted); }
-  .nl-topics { margin-top: 18px; font-size: 0.8rem; color: #8aa0ab; }
+  .nl-topics { margin-top: 18px; font-size: 0.8rem; color: #566b77; }
   @media (max-width: 980px) { .nl-grid { grid-template-columns: 1fr; } }
 
   /* ═══ FOOTER ═══ */
@@ -358,7 +361,9 @@
     .sc, .sc.wide { grid-column: 1 / -1; }
     .ci { padding: 24px 20px; }
     .chip { min-width: 84px; padding: 8px 11px; }
-    .hdr-nav { display: none; }
+    .hdr { flex-wrap: wrap; row-gap: 8px; }
+    .hdr-nav { margin-left: 0; width: 100%; justify-content: space-between; }
+    .hdr-nav a { padding: 6px 8px; }
     .mbar-lbl { width: 70px; font-size: 0.68rem; }
     .contact-btns { flex-direction: column; align-items: center; }
   }
@@ -369,6 +374,7 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header>
   <div class="wrap hdr">
@@ -386,13 +392,14 @@
   </div>
 </header>
 
+<main id="main">
 <section class="wrap hero">
   <h1>Brazilian Port Sector<br>Data &amp; Research Hub</h1>
   <p>Structured data, analytics, and sustainability insights on Brazilian ports, now extended with a European maritime observatory built on verified EU MRV, Eurostat and satellite data. A research platform connecting international stakeholders to reliable port sector intelligence.</p>
 </section>
 
 <section class="wrap glance" id="glance">
-  <div class="slbl">Brazil at a Glance &middot; ANTAQ 2025</div>
+  <h2 class="slbl">Brazil at a Glance &middot; ANTAQ 2025</h2>
   <div class="kpis">
     <div class="kpi">
       <div class="kpi-lbl">Cargo handled 2025</div>
@@ -417,7 +424,7 @@
     <div class="kpi">
       <div class="kpi-lbl">Top export partner</div>
       <div class="kpi-val">China</div>
-      <div class="kpi-sub">439.4 Mt &middot; 46% of exports</div>
+      <div class="kpi-sub">439.4 Mt &middot; 46% of loaded cargo</div>
     </div>
     <div class="kpi">
       <div class="kpi-lbl">Largest port complex</div>
@@ -430,7 +437,7 @@
     &nbsp;&nbsp;|&nbsp;&nbsp; Cargo 2025: iron ore 33% &middot; fuels 24% &middot; containers 12% &middot; soybeans 10%
     &nbsp;&nbsp;|&nbsp;&nbsp; Waterway transport work 2025: <strong>374.6 bn t&middot;km</strong> (+9.8% vs 2024)
   </div>
-  <div class="glance-note">Source: ANTAQ, Estat&iacute;stico Aquavi&aacute;rio (authorised cargo operations; complexes group all installations of a port area). Data to February 2026, extracted 24 September 2026. ANTAQ relaunched its port performance system (SDP) in October 2026; March to October 2026 data are due by 20 December 2026. TEU and transport work (t&middot;km) from ANTAQ publications. Figures are aggregated by Brazil Port Data.</div>
+  <div class="glance-note">Source: ANTAQ, Estat&iacute;stico Aquavi&aacute;rio (authorised cargo operations; complexes group all installations of a port area). Data to February 2026, extracted 24 September 2026. ANTAQ relaunched its port performance system (SDP) in October 2026; data from March 2026 onwards will be added as ANTAQ releases them. TEU and transport work (t&middot;km) from ANTAQ publications. Figures are aggregated by Brazil Port Data.</div>
 </section>
 
 <section class="wrap nl-strip" aria-label="Newsletter">
@@ -441,7 +448,7 @@
 </section>
 
 <section class="wrap yard" id="yard">
-  <div class="slbl">Container Yard &middot; Select a Project</div>
+  <h2 class="slbl">Container Yard &middot; Select a Project</h2>
   <div class="bento">
 
     <!-- ═══ 01 · SDG PORT HUB (wide) ═══ -->
@@ -521,7 +528,7 @@
         <div class="ci">
           <h3>Cargo Movement &amp; Trade</h3>
           <div class="sub">PortFlow Brasil &middot; ANTAQ 2010-2025 &middot; updated Sep 2026</div>
-          <div class="desc">16 years of Brazilian port cargo with trade-partner intelligence: exports vs imports, top destination and origin countries, cabotage and inland waterway trends.</div>
+          <div class="desc">16 years of Brazilian port cargo with trade-partner intelligence: loaded vs unloaded cargo, top destination and origin countries, cabotage and inland waterway trends.</div>
           <div class="chips">
             <div class="chip">
               <div class="chip-lbl">Total 2025</div>
@@ -538,11 +545,11 @@
           </div>
           <div class="mbars">
             <div class="mbar">
-              <div class="mbar-lbl">Exports</div>
+              <div class="mbar-lbl">Loaded</div>
               <div class="mbar-track"><div class="mbar-fill" style="width: 67%"><span class="mbar-val">947.4M t</span></div></div>
             </div>
             <div class="mbar">
-              <div class="mbar-lbl">Imports</div>
+              <div class="mbar-lbl">Unloaded</div>
               <div class="mbar-track"><div class="mbar-fill" style="width: 33%"><span class="mbar-val">455.3M t</span></div></div>
             </div>
           </div>
@@ -587,17 +594,17 @@
         <div class="rkb">05</div>
         <div class="idp">CO2-005</div>
         <div class="ci">
-          <h3>CO2 Liquid Bulk Calculator</h3>
-          <div class="sub">Emission Estimation Tool &middot; Tankers at Berth</div>
-          <div class="desc">Estimate CO2 and CO2e from the auxiliary engine of a liquid bulk vessel (tanker) while berthed, from DWT and berthing time. Power values from the Fourth IMO GHG Study; boiler and manoeuvring are not included.</div>
+          <h3>DecarbPort &middot; At-Berth CO2 Calculator</h3>
+          <div class="sub">Emission Estimation Tool &middot; Ships at Berth</div>
+          <div class="desc">Estimate the CO2 and CO2e a ship emits from its auxiliary engine while berthed, and what shore power would avoid, for nine ship types. Power values from the Fourth IMO GHG Study; boiler and manoeuvring are not included.</div>
           <div class="chips">
             <div class="chip">
               <div class="chip-lbl">Method</div>
               <div class="chip-val">IMO GHG</div>
             </div>
             <div class="chip">
-              <div class="chip-lbl">Cargo</div>
-              <div class="chip-val">Liquid Bulk</div>
+              <div class="chip-lbl">Ship types</div>
+              <div class="chip-val">9</div>
             </div>
           </div>
           <div class="cta-row">
@@ -886,7 +893,7 @@
     <a href="https://aquarela.antaq.gov.br/single/?appid=775bf8ab-83e5-4049-9178-a0b0a94ad88b&sheet=ThLpNXe&opt=currsel%2Cctxmenu" target="_blank" rel="noopener">ANTAQ IDA</a> &middot;
     <a href="https://aquarela.antaq.gov.br/single/?appid=7367309e-6dd4-4b72-bd0c-3998768f72bf&sheet=517b258c-f119-4b2d-80a8-7b536ddbeed2&bookmark=c8125ac7-d193-4683-80aa-fa2f3a2e9712&opt=currsel%2Cctxmenu&select=clearall" target="_blank" rel="noopener">ANTAQ Public Ports</a>
   </p>
-  <p style="margin-top: 10px; font-size: 0.85rem; color: #8aa0ab;">ANTAQ / Brazilian Ministry of Ports and Airports &middot; EU MRV (EMSA / THETIS-MRV) &middot; Eurostat &middot; Copernicus Sentinel-5P &middot; UN SDG Framework</p>
+  <p style="margin-top: 10px; font-size: 0.85rem; color: #566b77;">ANTAQ / Brazilian Ministry of Ports and Airports &middot; EU MRV (EMSA / THETIS-MRV) &middot; Eurostat &middot; Copernicus Sentinel-5P &middot; UN SDG Framework</p>
 </section>
 
 <!-- ═══ CONTACT CTA ═══ -->
@@ -909,12 +916,14 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer>
-  &copy; 2026 Brazil Port Data &middot; All rights reserved &middot;
+  &copy; 2026 Brazil Port Data &middot; Code: MIT &middot; Data: ANTAQ / ODbL &middot;
   <a href="https://ribeirocunha.com" target="_blank" rel="noopener">Darliane Cunha, PhD</a> &middot;
   <a href="https://www.linkedin.com/newsletters/port-decarbonisation-data-7513899582771294208/" target="_blank" rel="noopener">Newsletter: Port Decarbonisation Data</a> &middot;
-  Open dataset: <a href="https://doi.org/10.5281/zenodo.23158267" target="_blank" rel="noopener">DOI 10.5281/zenodo.23158267</a>
+  Open dataset: <a href="https://doi.org/10.5281/zenodo.23158267" target="_blank" rel="noopener">DOI 10.5281/zenodo.23158267</a> &middot;
+  <a href="https://www.brazilportdata.com/privacy.html">Privacy</a> &middot; <a href="https://www.brazilportdata.com/terms.html">Terms</a>
 </footer>
 
 </body>
