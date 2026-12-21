@@ -10,7 +10,7 @@ Source of [brazilportdata.com](https://www.brazilportdata.com): a research hub o
 | `privacy.html`, `terms.html` | Privacy notice and terms of use. |
 | `CNAME`, `favicon.svg`, `og-image.png` | Domain and site assets. |
 
-The dashboards linked from the home page live in their own repositories and Vercel projects (PortFlow Brasil, Ports & Terminals Explorer, Brazilian Berthings, Brazil Port Call Monitor, OPS Priority Atlas, SDG Port Hub, European Maritime Observatory and others).
+The dashboards linked from the home page live in their own repositories and Vercel projects (PortFlow Brasil, Ports & Terminals Explorer, Brazilian Berthings, Brazil At-Berth Monitor, OPS Priority Atlas, SDG Port Hub, European Maritime Observatory and others).
 
 ## Data
 
